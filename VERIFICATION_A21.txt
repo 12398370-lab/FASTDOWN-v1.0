@@ -1,0 +1,33 @@
+FASTDOWN1.0 A21
+Actual verification on Linux x64 with GCC 14, C++17
+
+Native portable checks
+PASS TEST_PERFORMANCE
+PASS TEST_A16_SCHEDULER
+PASS TEST_A17_ADMISSION
+PASS TEST_A18_POLICY
+PASS TEST_A19_POLICY
+PASS TEST_A20_POLICY
+PASS A21 queue ordering, scheduling, hold, cancellation, HTTP permit release and body validation
+PASS 32 MiB synthetic body with 4 KiB fragments and 512 KiB buffer
+     Output bytes validated. Immediate-write count 8192. Buffered-write count 64.
+
+Windows type and POSIX file adapter checks
+PASS A20 appearance compatibility
+PASS 30 distinct A21 palettes, 30 distinct A21 layout families, 3600 layout geometry cases
+PASS checkpoint creation, cross-mode reopen, torn-tail repair and ETag rejection
+PASS A21 staged records, threshold, final batch and durable reopen
+
+C++ engine against a local HTTP server using a libcurl transport adapter
+PASS segmented transfer and payload SHA-256, 4 requests
+PASS range ignored, payload SHA-256, 1 request
+PASS interrupted stream, retry, payload SHA-256, 2 requests including 1 retry
+PASS changed ETag rejected, 3 requests, final output withheld
+PASS HTTP 404 rejected, 1 request
+PASS existing final file preserved, 1 request
+PASS shared request limit, peak 2
+
+The adapter buffers network responses for tests. These are correctness and call-count
+results, with no Wi-Fi throughput benchmark. MSVC, native Windows I/O and UI,
+actual external protocol handlers and optional internal BitTorrent were not run.
+VERIFY_A21_X64.cmd includes the native Windows build and test entry point.
